@@ -1,0 +1,119 @@
+// SPDX-FileCopyrightText: 2026 ARVV-source
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Launcher button. Opens full screen, with the background blurred.
+// The content is created on open and destroyed on close.
+import QtQuick
+import QtQuick.Layouts
+import org.kde.kirigami as Kirigami
+import org.kde.plasma.plasmoid
+import org.kde.plasma.private.kicker as Kicker
+
+PlasmoidItem {
+    id: root
+
+    readonly property int columns: 7
+    readonly property int cellWidth: Kirigami.Units.gridUnit * 9
+    readonly property int cellHeight: Kirigami.Units.gridUnit * 8.5
+    readonly property real darkness: 0.65 // 0 = transparent, 1 = solid
+
+    readonly property bool isOpen: dashboard.visible
+    function toggleLauncher() { dashboard.toggle(); }
+    function closeLauncher() { if (isOpen) dashboard.toggle(); }
+
+    activationTogglesExpanded: false
+    Plasmoid.onActivated: toggleLauncher()
+
+    // Installed apps (kept up to date by KDE)
+    Kicker.RootModel {
+        id: rootModel
+        autoPopulate: false
+        appletInterface: root
+        flat: true
+        sorted: true
+        showSeparators: false
+        showAllApps: true
+        showAllAppsCategorized: false
+        showTopLevelItems: false
+        showRecentApps: false
+        showRecentDocs: false
+        showPowerSession: false
+        showFavoritesPlaceholder: false
+        Component.onCompleted: refresh()
+    }
+
+    function appsModel() {
+        for (let n = 0; n < rootModel.count; n++) {
+            const m = rootModel.modelForRow(n);
+            if (m && m.count > 0) return m; // "All apps" comes first
+        }
+        return null;
+    }
+
+    // Hidden: not shown in the grid, but search still finds them
+    readonly property var hiddenApps: Array.from(Plasmoid.configuration.hiddenApps)
+    function toggleHidden(id) {
+        Plasmoid.configuration.hiddenApps = hiddenApps.includes(id) ? hiddenApps.filter(x => x !== id) : hiddenApps.concat(id);
+    }
+
+    // The ARVV dock in the same panel, if any
+    function dock() {
+        const list = Plasmoid.containment ? Plasmoid.containment.applets : [];
+        for (const a of list) if (a.pluginName === "arvv.dock") return a;
+        return null;
+    }
+    function isPinned(id) {
+        const d = dock();
+        return d !== null && Array.from(d.configuration.launchers).includes("applications:" + id);
+    }
+    function togglePinned(id) {
+        const d = dock();
+        if (!d) return;
+        const l = Array.from(d.configuration.launchers);
+        const url = "applications:" + id;
+        d.configuration.launchers = l.includes(url) ? l.filter(x => x !== url) : l.concat(url);
+    }
+
+    toolTipMainText: i18n("Apps")
+    toolTipSubText: ""
+
+    preferredRepresentation: fullRepresentation
+    fullRepresentation: MouseArea {
+        Layout.minimumWidth: Math.round(height * 0.86)
+        Layout.preferredWidth: Layout.minimumWidth
+        hoverEnabled: true
+        Accessible.role: Accessible.Button
+        Accessible.name: i18n("Open launcher")
+        onClicked: root.toggleLauncher()
+
+        Kirigami.Icon {
+            anchors.centerIn: parent
+            width: Math.round(parent.height * 0.6)
+            height: width
+            source: Qt.resolvedUrl("../icons/launcher.svg")
+            isMask: true
+            color: root.isOpen ? Kirigami.Theme.highlightColor : Kirigami.Theme.textColor
+            scale: parent.containsMouse ? 1.2 : 1
+            Behavior on scale { NumberAnimation { duration: Kirigami.Units.shortDuration; easing.type: Easing.OutCubic } }
+        }
+    }
+
+    Kicker.DashboardWindow {
+        id: dashboard
+        visualParent: root
+        backgroundColor: Qt.alpha(Kirigami.Theme.backgroundColor, root.darkness)
+        onKeyEscapePressed: root.closeLauncher()
+
+        mainItem: MouseArea { // click on an empty space: closes
+            anchors.fill: parent
+            onClicked: root.closeLauncher()
+
+            Loader {
+                anchors.fill: parent
+                anchors.margins: Kirigami.Units.gridUnit * 3
+                active: root.isOpen
+                focus: true
+                sourceComponent: LauncherView { base: root }
+            }
+        }
+    }
+}

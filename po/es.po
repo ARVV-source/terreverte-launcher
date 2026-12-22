@@ -1,0 +1,49 @@
+# Spanish translation for ARVV Launcher.
+# SPDX-License-Identifier: GPL-3.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: arvv-launcher\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Apps"
+msgstr "Apps"
+
+msgid "Open launcher"
+msgstr "Abrir lanzador"
+
+msgid "Open"
+msgstr "Abrir"
+
+msgid "Unpin from dock"
+msgstr "Quitar del dock"
+
+msgid "Pin to dock"
+msgstr "Fijar en el dock"
+
+msgid "Always show"
+msgstr "Mostrar siempre"
+
+msgid "Hide"
+msgstr "Ocultar"
+
+msgid "Search"
+msgstr "Buscar"
+
+msgid "No app found"
+msgstr "No encontré ninguna app"
+
+msgid "Sleep"
+msgstr "Suspender"
+
+msgid "Restart"
+msgstr "Reiniciar"
+
+msgid "Shut down"
+msgstr "Apagar"
+
+msgid "Log out"
+msgstr "Cerrar sesión"
