@@ -1,9 +1,9 @@
 {
     "KPackageStructure": "Plasma/Applet",
     "KPlugin": {
-        "Id": "arvv.launcher",
-        "Name": "ARVV Launcher",
-        "Name[es]": "ARVV Lanzador",
+        "Id": "terreverte.launcher",
+        "Name": "Terreverte Launcher",
+        "Name[es]": "Terreverte Lanzador",
         "Description": "Light app menu with search",
         "Description[es]": "Menú de apps ligero con búsqueda",
         "Icon": "view-app-grid-symbolic",

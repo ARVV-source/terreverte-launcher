@@ -55,10 +55,10 @@ PlasmoidItem {
         Plasmoid.configuration.hiddenApps = hiddenApps.includes(id) ? hiddenApps.filter(x => x !== id) : hiddenApps.concat(id);
     }
 
-    // The ARVV dock in the same panel, if any
+    // The Terreverte dock in the same panel, if any
     function dock() {
         const list = Plasmoid.containment ? Plasmoid.containment.applets : [];
-        for (const a of list) if (a.pluginName === "arvv.dock") return a;
+        for (const a of list) if (a.pluginName === "terreverte.dock") return a;
         return null;
     }
     function isPinned(id) {
