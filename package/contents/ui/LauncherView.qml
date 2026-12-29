@@ -56,6 +56,11 @@ FocusScope {
 
     function openApp(app) {
         if (!app) return;
+        if (!appModel) { // KDE replaced the app list while the launcher was open
+            load();
+            app = allApps.find(a => a.id === app.id && a.name === app.name);
+            if (!appModel || !app) return;
+        }
         appModel.trigger(app.row, "", null);
         base.closeLauncher();
     }
