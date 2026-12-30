@@ -1,6 +1,17 @@
-# Terreverte Launcher
+<h1 align="center">Terreverte Launcher</h1>
 
-A light app menu for KDE Plasma 6. No fixed theme: it uses the system colors.
+<p align="center">A light, full-screen app menu for KDE Plasma 6. Press Meta and type.</p>
+
+<p align="center">
+  <img alt="KDE Plasma 6" src="https://img.shields.io/badge/KDE_Plasma-6-8f9f5c?style=flat-square&logo=kde&logoColor=white">
+  <a href="LICENSE"><img alt="License: GPL-3.0" src="https://img.shields.io/badge/license-GPL--3.0-8f9f5c?style=flat-square"></a>
+</p>
+
+<p align="center">
+  <img src="screenshots/launcher.gif" width="800" alt="The launcher opening and finding apps while someone types">
+</p>
+
+No fixed theme: it uses the system colors.
 
 - **Meta** or a click on the button: opens full screen, with the background blurred. Click an empty space: closes.
 - **Type** to search (accents are ignored). Arrows to move, Enter to open, Esc to close.
@@ -13,11 +24,30 @@ The app list and the power actions come from KDE.
 
 ## Usage
 
+    git clone https://github.com/ARVV-source/terreverte-launcher
+    cd terreverte-launcher
     ./install.sh      # install, or update if you changed something
     ./uninstall.sh    # remove it and bring back the KDE menu
 
 The interface is in English, with a Spanish translation. To add a language, copy `po/es.po` to `po/<code>.po` and translate it.
 
 Button icon: `package/contents/icons/launcher.svg`
+
+## More from Terreverte
+
+Small pieces for a calm KDE desktop. Each one works on its own.
+
+| | |
+|---|---|
+| [Style](https://github.com/ARVV-source/terreverte-style) | rounded corners and transparency |
+| [Top Bar](https://github.com/ARVV-source/terreverte-top-bar) | active app, clock and system monitor |
+| [Dock](https://github.com/ARVV-source/terreverte-dock) | a short dock with a wave |
+| [Clock](https://github.com/ARVV-source/terreverte-widget-clock) | big clock and date |
+| [Music](https://github.com/ARVV-source/terreverte-widget-music) | what is playing |
+| [Resources](https://github.com/ARVV-source/terreverte-widget-resources) | CPU, RAM, GPU and disk in rings |
+| [Battery](https://github.com/ARVV-source/terreverte-widget-battery) | charge, time and health |
+| [Notes](https://github.com/ARVV-source/terreverte-widget-notes) | quick notes |
+| [Comics](https://github.com/ARVV-source/terreverte-widget-comics) | a random comic panel |
+| [World Loading](https://github.com/ARVV-source/terreverte-world-splash) | login splash with chunks |
 
 License: GPL-3.0-or-later
