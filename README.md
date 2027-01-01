@@ -8,12 +8,12 @@
 </p>
 
 <p align="center">
-  <img src="screenshots/launcher.gif" width="800" alt="The launcher opening and finding apps while someone types">
+  <img src="screenshots/launcher.png" width="800" alt="The launcher: a search box, a grid of apps and the power buttons">
 </p>
 
 No fixed theme: it uses the system colors.
 
-- **Meta** or a click on the button: opens full screen, with the background blurred. Click an empty space: closes.
+- **Meta** or a click on the button: opens full screen, on a nearly black background. Click an empty space: closes.
 - **Type** to search (accents are ignored). Arrows to move, Enter to open, Esc to close.
 - **Right click:** pin to or unpin from the [Terreverte Dock](https://github.com/ARVV-source/terreverte-dock).
 - **Bottom:** sleep, restart, shut down and log out. The last three ask for confirmation.
@@ -31,7 +31,7 @@ The app list and the power actions come from KDE.
 
 The interface is in English, with a Spanish translation. To add a language, copy `po/es.po` to `po/<code>.po` and translate it.
 
-Button icon: `package/contents/icons/launcher.svg`
+The button (nine dots) is drawn in `package/contents/ui/main.qml`.
 
 ## More from Terreverte
 
@@ -44,7 +44,7 @@ Small pieces for a calm KDE desktop. Each one works on its own.
 | [Dock](https://github.com/ARVV-source/terreverte-dock) | a short dock with a wave |
 | [Clock](https://github.com/ARVV-source/terreverte-widget-clock) | big clock and date |
 | [Music](https://github.com/ARVV-source/terreverte-widget-music) | what is playing |
-| [Resources](https://github.com/ARVV-source/terreverte-widget-resources) | CPU, RAM, GPU and disk in rings |
+| [Resources](https://github.com/ARVV-source/terreverte-widget-resources) | CPU, RAM, GPU and disk |
 | [Battery](https://github.com/ARVV-source/terreverte-widget-battery) | charge, time and health |
 | [Notes](https://github.com/ARVV-source/terreverte-widget-notes) | quick notes |
 | [Comics](https://github.com/ARVV-source/terreverte-widget-comics) | a random comic panel |

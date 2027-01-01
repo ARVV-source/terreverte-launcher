@@ -14,7 +14,7 @@ PlasmoidItem {
     readonly property int columns: 7
     readonly property int cellWidth: Kirigami.Units.gridUnit * 9
     readonly property int cellHeight: Kirigami.Units.gridUnit * 8.5
-    readonly property real darkness: 0.65 // 0 = transparent, 1 = solid
+    readonly property real darkness: 0.94 // 0 = transparent, 1 = solid
 
     readonly property bool isOpen: dashboard.visible
     function toggleLauncher() { dashboard.toggle(); }
@@ -85,13 +85,20 @@ PlasmoidItem {
         Accessible.name: i18n("Open launcher")
         onClicked: root.toggleLauncher()
 
-        Kirigami.Icon {
+        Grid { // nine dots; the one in the middle has the accent, and all of them while it is open
+            id: dots
             anchors.centerIn: parent
-            width: Math.round(parent.height * 0.6)
-            height: width
-            source: Qt.resolvedUrl("../icons/launcher.svg")
-            isMask: true
-            color: root.isOpen ? Kirigami.Theme.highlightColor : Kirigami.Theme.textColor
+            readonly property int dot: Math.max(3, Math.round(parent.height * 0.12))
+            columns: 3
+            spacing: Math.max(2, Math.round(dot * 0.85))
+            Repeater {
+                model: 9
+                Rectangle {
+                    required property int index
+                    width: dots.dot; height: width; radius: width / 2
+                    color: root.isOpen || index === 4 ? Kirigami.Theme.highlightColor : Kirigami.Theme.textColor
+                }
+            }
             scale: parent.containsMouse ? 1.2 : 1
             Behavior on scale { NumberAnimation { duration: Kirigami.Units.shortDuration; easing.type: Easing.OutCubic } }
         }
@@ -100,7 +107,7 @@ PlasmoidItem {
     Kicker.DashboardWindow {
         id: dashboard
         visualParent: root
-        backgroundColor: Qt.alpha(Kirigami.Theme.backgroundColor, root.darkness)
+        backgroundColor: Qt.alpha(Qt.darker(Kirigami.Theme.backgroundColor, 1.5), root.darkness)
         onKeyEscapePressed: root.closeLauncher()
 
         mainItem: MouseArea { // click on an empty space: closes

@@ -172,9 +172,8 @@ FocusScope {
                 Rectangle {
                     anchors.fill: parent
                     anchors.margins: Kirigami.Units.smallSpacing
-                    radius: Kirigami.Units.cornerRadius * 2
+                    radius: 18
                     color: Kirigami.Theme.highlightColor
-                    opacity: 0.18
                     visible: app.index === grid.currentIndex
                 }
                 Column {
@@ -190,6 +189,7 @@ FocusScope {
                     PC.Label {
                         width: parent.width
                         text: app.modelData.name
+                        color: app.index === grid.currentIndex ? Kirigami.Theme.highlightedTextColor : Kirigami.Theme.textColor
                         textFormat: Text.PlainText
                         horizontalAlignment: Text.AlignHCenter
                         elide: Text.ElideRight
@@ -210,8 +210,20 @@ FocusScope {
             Layout.alignment: Qt.AlignHCenter
             spacing: Kirigami.Units.largeSpacing
             component PowerButton: PC.ToolButton {
+                id: power
                 display: PC.AbstractButton.IconOnly
-                opacity: hovered || activeFocus ? 1 : 0.45
+                implicitWidth: 40
+                implicitHeight: 40
+                opacity: hovered || activeFocus ? 1 : 0.7
+                contentItem: Item { // painted here: some icon themes draw these almost black
+                    Kirigami.Icon {
+                        anchors.centerIn: parent
+                        width: Kirigami.Units.iconSizes.smallMedium; height: width
+                        source: power.icon.name
+                        isMask: true
+                        color: Kirigami.Theme.textColor
+                    }
+                }
                 PC.ToolTip.text: text
                 PC.ToolTip.visible: hovered
                 PC.ToolTip.delay: Kirigami.Units.toolTipDelay
