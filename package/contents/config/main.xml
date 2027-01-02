@@ -6,5 +6,9 @@
             <label>Apps that do not show in the grid; search still finds them</label>
             <default></default>
         </entry>
+        <entry name="folders" type="String">
+            <label>Apps moved by hand, as JSON: {"app.desktop": "folder"}; an empty folder means in none</label>
+            <default></default>
+        </entry>
     </group>
 </kcfg>

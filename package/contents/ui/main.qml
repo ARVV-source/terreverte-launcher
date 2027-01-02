@@ -5,6 +5,7 @@
 import QtQuick
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
+import org.kde.plasma.plasma5support as Plasma5Support
 import org.kde.plasma.plasmoid
 import org.kde.plasma.private.kicker as Kicker
 
@@ -12,9 +13,10 @@ PlasmoidItem {
     id: root
 
     readonly property int columns: 7
+    readonly property int iconSize: Kirigami.Units.gridUnit * 4.5
     readonly property int cellWidth: Kirigami.Units.gridUnit * 9
-    readonly property int cellHeight: Kirigami.Units.gridUnit * 8.5
-    readonly property real darkness: 0.94 // 0 = transparent, 1 = solid
+    readonly property int cellHeight: Kirigami.Units.gridUnit * 8
+    readonly property real darkness: 0.72 // 0 = transparent, 1 = solid; the wallpaper shows blurred behind
 
     readonly property bool isOpen: dashboard.visible
     function toggleLauncher() { dashboard.toggle(); }
@@ -53,6 +55,35 @@ PlasmoidItem {
     readonly property var hiddenApps: Array.from(Plasmoid.configuration.hiddenApps)
     function toggleHidden(id) {
         Plasmoid.configuration.hiddenApps = hiddenApps.includes(id) ? hiddenApps.filter(x => x !== id) : hiddenApps.concat(id);
+    }
+
+    // Folders. KDE says what each app is, so games and emulators get theirs alone.
+    // An app moved by hand stays where it was put ("" = in no folder).
+    property var kinds: ({}) // { app: its automatic folder, or "" }
+    readonly property var movedApps: {
+        try { return JSON.parse(Plasmoid.configuration.folders) || {}; } catch (e) { return {}; }
+    }
+    Plasma5Support.DataSource { id: appInfo; engine: "apps" }
+    function readKinds(ids) {
+        if (ids.every(id => id in kinds)) return; // only reads again when there is a new app
+        const found = {};
+        appInfo.connectedSources = appInfo.sources.filter(s => s.endsWith(".desktop"));
+        for (const id of appInfo.connectedSources) {
+            const info = appInfo.data[id];
+            const categories = Array.from(info && info.categories || []);
+            if (info) found[id] = !categories.includes("Game") ? "" : categories.includes("Emulator") ? "Emulators" : "Games";
+        }
+        appInfo.connectedSources = []; // read once: nothing stays listening
+        kinds = found;
+    }
+    function automaticFolder(id) { return kinds[id] || ""; }
+    function folderOf(id) { return movedApps[id] ?? automaticFolder(id); }
+    function folderName(folder) { return folder === "Games" ? i18n("Games") : folder === "Emulators" ? i18n("Emulators") : folder; }
+    function moveApp(id, folder) {
+        const moved = Object.assign({}, movedApps);
+        if (folder === automaticFolder(id)) delete moved[id];
+        else moved[id] = folder;
+        Plasmoid.configuration.folders = JSON.stringify(moved);
     }
 
     // The Terreverte dock in the same panel, if any
@@ -125,13 +156,14 @@ PlasmoidItem {
         id: dashboard
         visualParent: root
         backgroundColor: Qt.alpha(Qt.darker(Kirigami.Theme.backgroundColor, 1.5), root.darkness)
-        onKeyEscapePressed: root.closeLauncher()
+        onKeyEscapePressed: content.item ? content.item.goBack() : root.closeLauncher()
 
-        mainItem: MouseArea { // click on an empty space: closes
+        mainItem: MouseArea { // click on an empty space: leaves the folder, or closes
             anchors.fill: parent
-            onClicked: root.closeLauncher()
+            onClicked: content.item ? content.item.goBack() : root.closeLauncher()
 
             Loader {
+                id: content
                 anchors.fill: parent
                 anchors.margins: Kirigami.Units.gridUnit * 3
                 active: root.isOpen

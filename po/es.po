@@ -33,6 +33,24 @@ msgstr "Ocultar"
 msgid "Search"
 msgstr "Buscar"
 
+msgid "Games"
+msgstr "Juegos"
+
+msgid "Emulators"
+msgstr "Emuladores"
+
+msgid "Move to folder"
+msgstr "Mover a carpeta"
+
+msgid "New folder…"
+msgstr "Carpeta nueva…"
+
+msgid "Name of the new folder"
+msgstr "Nombre de la carpeta nueva"
+
+msgid "Take out of folder"
+msgstr "Sacar de la carpeta"
+
 msgid "No app found"
 msgstr "No encontré ninguna app"
 

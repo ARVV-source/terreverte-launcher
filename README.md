@@ -13,8 +13,10 @@
 
 No fixed theme: it uses the system colors.
 
-- **Meta** or a click on the button: opens full screen, on a nearly black background. Click an empty space: closes.
+- **Meta** or a click on the button: opens full screen, over the blurred desktop. Click an empty space: leaves the folder, or closes.
 - **Type** to search (accents are ignored). Arrows to move, Enter to open, Esc to close.
+- **Folders:** games and emulators get together by themselves. Right click an app → Move to folder, for another folder or a new one. Esc goes back.
+- **Same tiles** as the [Terreverte Dock](https://github.com/ARVV-source/terreverte-dock), and folders open in a glass panel.
 - **Right click:** pin to or unpin from the [Terreverte Dock](https://github.com/ARVV-source/terreverte-dock).
 - **Bottom:** sleep, restart, shut down and log out. The last three ask for confirmation.
 - **Right click → Hide:** the app no longer shows in the grid, but search still finds it. "Always show" brings it back.
