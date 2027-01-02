@@ -85,10 +85,28 @@ PlasmoidItem {
         Accessible.name: i18n("Open launcher")
         onClicked: root.toggleLauncher()
 
+        Rectangle { // the same tile as the apps of Terreverte Dock
+            id: tile
+            anchors.horizontalCenter: parent.horizontalCenter
+            y: parent.height - height - Math.round(parent.height * 0.125)
+            width: Math.round(parent.height * 0.8)
+            height: width
+            radius: width * 0.235
+            border.width: 1
+            border.color: Qt.alpha(Kirigami.Theme.textColor, 0.14)
+            gradient: Gradient {
+                GradientStop { position: 0; color: Kirigami.ColorUtils.linearInterpolation(Kirigami.Theme.backgroundColor, Kirigami.Theme.textColor, 0.24) }
+                GradientStop { position: 1; color: Kirigami.ColorUtils.linearInterpolation(Kirigami.Theme.backgroundColor, Kirigami.Theme.textColor, 0.08) }
+            }
+            transformOrigin: Item.Bottom
+            scale: parent.containsMouse ? 1.12 : 1
+            Behavior on scale { NumberAnimation { duration: Kirigami.Units.shortDuration; easing.type: Easing.OutCubic } }
+        }
+
         Grid { // nine dots; the one in the middle has the accent, and all of them while it is open
             id: dots
-            anchors.centerIn: parent
-            readonly property int dot: Math.max(3, Math.round(parent.height * 0.12))
+            anchors.centerIn: tile
+            readonly property int dot: Math.max(3, Math.round(parent.height * 0.09))
             columns: 3
             spacing: Math.max(2, Math.round(dot * 0.85))
             Repeater {
@@ -99,8 +117,7 @@ PlasmoidItem {
                     color: root.isOpen || index === 4 ? Kirigami.Theme.highlightColor : Kirigami.Theme.textColor
                 }
             }
-            scale: parent.containsMouse ? 1.2 : 1
-            Behavior on scale { NumberAnimation { duration: Kirigami.Units.shortDuration; easing.type: Easing.OutCubic } }
+            scale: tile.scale
         }
     }
 
